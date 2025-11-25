@@ -1,0 +1,71 @@
+{
+  "name": "Capm",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@cap-js/postgres": "^2",
+    "@sap-cloud-sdk/connectivity": "^4.1.2",
+    "@sap-cloud-sdk/http-client": "^4.1.2",
+    "@sap-cloud-sdk/resilience": "^4.1.2",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "cds-swagger-ui-express": "^0.10.0",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-admin-service-ui": "cds watch --open adminserviceui/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy Capm --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "cds": {
+    "requires": {
+      "[pg]": {
+        "db": {
+          "kind": "postgres",
+          "impl": "@cap-js/postgres",
+          "credentials": {
+            "host": "postgres-589dc557-b265-4935-9a14-f0477245c7a2.cqryblsdrbcs.us-east-1.rds.amazonaws.com",
+            "port": "6947",
+            "user": "72b4e755c099",
+            "password": "fb6e923f58f53c2dd3fdb",
+            "database": "OWDIaxVzGTpV"
+          }
+        }
+      },
+      "[hybrid]": {
+        "db": "hana"
+      },
+      "BussinesPartner": {
+        "kind": "odata-v2",
+        "model": "srv/external/BussinesPartner",
+        "credentials":{
+          "url":"https://sandbox.api.sap.com/SAPPIN/BusinessPartnerService/v1/odata/v2",
+          "headers":{
+            "APIKey":"Sra5Sc3wTKg413K0a1C1aUllOx7dpJcB",
+            "Accept":"application/json"
+          }
+        }
+      }
+    },
+    "[production]": {
+      "auth": "mocked"
+    }
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/admin-service-ui"
+  ]
+}

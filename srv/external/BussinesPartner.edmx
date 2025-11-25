@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0" xmlns:sap="http://www.sap.com/Protocols/SAPData" xmlns:ux="http://www.sap.com/Protocols/OData4SAP/UX" xmlns:gp="http://www.sap.com/Protocols/SAPData/GenericPlayer">
+    <edmx:DataServices m:DataServiceVersion="2.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+        <Schema Namespace="BusinessPartnerServiceV1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Companies">
+                <Key>
+                    <PropertyRef Name="businessPartnerId"/>
+                </Key>
+                <Property Name="businessPartnerId" Type="Edm.String" Nullable="false" MaxLength="36"/>
+                <Property Name="name1" Type="Edm.String" MaxLength="225"/>
+                <Property Name="name2" Type="Edm.String" MaxLength="225"/>
+                <Property Name="name3" Type="Edm.String" MaxLength="225"/>
+                <Property Name="name4" Type="Edm.String" MaxLength="225"/>
+                <Property Name="emailAddress" Type="Edm.String" MaxLength="241"/>
+                <Property Name="phoneNumber" Type="Edm.String" MaxLength="30"/>
+                <Property Name="cellPhoneNumber" Type="Edm.String" MaxLength="30"/>
+                <Property Name="faxNumber" Type="Edm.String" MaxLength="30"/>
+                <Property Name="country" Type="Edm.String" MaxLength="40"/>
+                <Property Name="region" Type="Edm.String" MaxLength="40"/>
+                <Property Name="cityName" Type="Edm.String" MaxLength="40"/>
+                <Property Name="postalCode" Type="Edm.String" MaxLength="40"/>
+                <Property Name="streetName" Type="Edm.String" MaxLength="128"/>
+                <NavigationProperty Name="toUsers" Relationship="BusinessPartnerServiceV1.Companies_toUsers" FromRole="Companies" ToRole="Users"/>
+            </EntityType>
+            <EntityType Name="Users">
+                <Key>
+                    <PropertyRef Name="businessPartnerId"/>
+                </Key>
+                <Property Name="businessPartnerId" Type="Edm.String" Nullable="false" MaxLength="36"/>
+                <Property Name="businessPartnerParentId" Type="Edm.String" MaxLength="36"/>
+                <Property Name="firstName" Type="Edm.String" MaxLength="225"/>
+                <Property Name="middleName" Type="Edm.String" MaxLength="225"/>
+                <Property Name="lastName" Type="Edm.String" MaxLength="225"/>
+                <Property Name="emailAddress" Type="Edm.String" MaxLength="241"/>
+                <Property Name="phoneNumber" Type="Edm.String" MaxLength="30"/>
+                <Property Name="cellPhoneNumber" Type="Edm.String" MaxLength="30"/>
+                <Property Name="faxNumber" Type="Edm.String" MaxLength="30"/>
+                <Property Name="country" Type="Edm.String" MaxLength="40"/>
+                <Property Name="region" Type="Edm.String" MaxLength="40"/>
+                <Property Name="cityName" Type="Edm.String" MaxLength="40"/>
+                <Property Name="postalCode" Type="Edm.String" MaxLength="40"/>
+                <Property Name="streetName" Type="Edm.String" MaxLength="128"/>
+                <NavigationProperty Name="toCompany" Relationship="BusinessPartnerServiceV1.Users_toCompany" FromRole="Users" ToRole="Companies"/>
+            </EntityType>
+            <Association Name="Companies_toUsers">
+                <End Type="BusinessPartnerServiceV1.Companies" Multiplicity="*" Role="Companies"/>
+                <End Type="BusinessPartnerServiceV1.Users" Multiplicity="*" Role="Users"/>
+            </Association>
+            <Association Name="Users_toCompany">
+                <End Type="BusinessPartnerServiceV1.Users" Multiplicity="*" Role="Users"/>
+                <End Type="BusinessPartnerServiceV1.Companies" Multiplicity="0..1" Role="Companies"/>
+                <ReferentialConstraint>
+                    <Principal Role="Companies">
+                        <PropertyRef Name="businessPartnerId"/>
+                    </Principal>
+                    <Dependent Role="Users">
+                        <PropertyRef Name="businessPartnerParentId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="Companies" EntityType="BusinessPartnerServiceV1.Companies"/>
+                <EntitySet Name="Users" EntityType="BusinessPartnerServiceV1.Users"/>
+                <AssociationSet Name="Companies_toUsers" Association="BusinessPartnerServiceV1.Companies_toUsers">
+                    <End EntitySet="Companies" Role="Companies"/>
+                    <End EntitySet="Users" Role="Users"/>
+                </AssociationSet>
+                <AssociationSet Name="Users_toCompany" Association="BusinessPartnerServiceV1.Users_toCompany">
+                    <End EntitySet="Users" Role="Users"/>
+                    <End EntitySet="Companies" Role="Companies"/>
+                </AssociationSet>
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
